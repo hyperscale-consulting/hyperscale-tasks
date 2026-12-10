@@ -73,6 +73,9 @@ secretsmanager = [
 sqs = [
     { name = "mypy-boto3-sqs" },
 ]
+ssm = [
+    { name = "mypy-boto3-ssm" },
+]
 
 [[package]]
 name = "botocore"
@@ -254,7 +257,7 @@ wheels = [
 
 [[package]]
 name = "hyperscale-tasks"
-version = "0.1.0"
+version = "0.2.0"
 source = { editable = "." }
 dependencies = [
     { name = "awslambdaric" },
@@ -264,7 +267,7 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
-    { name = "boto3-stubs", extra = ["secretsmanager", "sqs"] },
+    { name = "boto3-stubs", extra = ["secretsmanager", "sqs", "ssm"] },
     { name = "django-stubs" },
     { name = "pre-commit" },
     { name = "psycopg", extra = ["binary"] },
@@ -284,7 +287,7 @@ requires-dist = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "boto3-stubs", extras = ["secretsmanager", "sqs"], specifier = ">=1.40" },
+    { name = "boto3-stubs", extras = ["secretsmanager", "sqs", "ssm"], specifier = ">=1.40" },
     { name = "django-stubs", specifier = ">=6.1.1" },
     { name = "pre-commit", specifier = ">=4.6.2" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.3.6" },
@@ -338,6 +341,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/c1/ab/b4980ce6108fdc8f3a1ba5c870eddbcb250ba325aa06a42cc32a6aefeebf/mypy_boto3_sqs-1.44.0.tar.gz", hash = "sha256:8225fff746c9e69e5067d3aa9f1918b6ade07e5da9eac5f77f3f8f38fb5bb969", size = 23605, upload-time = "2026-11-10T21:58:34.485Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/82/79/6d97bfb301a231739068fe6fcf09f0d58205f43bda5792b45479a7e56a0f/mypy_boto3_sqs-1.44.0-py3-none-any.whl", hash = "sha256:a25966f8db3018b367fdb4f27a39b2abe674276f3272795959e50a15056e12f7", size = 33764, upload-time = "2026-11-10T21:58:32.247Z" },
+]
+
+[[package]]
+name = "mypy-boto3-ssm"
+version = "1.44.8"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/91/49/f09970adbc644a29c386d80faeb8f9ad22b86ee789aa092e04c70d88c622/mypy_boto3_ssm-1.44.8.tar.gz", hash = "sha256:ba457ff145015694e53f09e6a13140dd21c134688cb8246e7814ae48b7f83589", size = 99446, upload-time = "2026-11-20T21:39:06.675Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/31/ed/9899d61f420538f9fd9dacb0130498f1d3c7ce113a2f2be68e931ec5fd88/mypy_boto3_ssm-1.44.8-py3-none-any.whl", hash = "sha256:443d1fc3e1f55a7a109d2eb1fe346a0a9fb76b683cc7576406b1836bb55134dd", size = 101082, upload-time = "2026-11-20T21:39:05.181Z" },
 ]
 
 [[package]]

@@ -1,6 +1,6 @@
 [project]
 name = "hyperscale-tasks"
-version = "0.1.0"
+version = "0.2.0"
 description = "A Django tasks backend on a transactional outbox and SQS, with an AWS Lambda handler"
 readme = "README.md"
 requires-python = ">=3.14"
@@ -69,7 +69,7 @@ testpaths = ["tests"]
 
 [dependency-groups]
 dev = [
-    "boto3-stubs[secretsmanager,sqs]>=1.40",
+    "boto3-stubs[secretsmanager,sqs,ssm]>=1.40",
     "django-stubs>=6.1.1",
     "pre-commit>=4.6.2",
     "psycopg[binary]>=3.3.6",

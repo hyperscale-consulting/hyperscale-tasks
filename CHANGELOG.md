@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-10
+
+### Added
+
+- `HYPERSCALE_SECRETS_MAP` keys may be SSM parameter ARNs
+  (`arn:aws:ssm:...:parameter/...`). Their field must be `null` (the whole
+  value). They are fetched by ARN with `GetParameters`, decrypted, up to 10 per
+  call. Parameters SSM does not return fail the cold start, naming each
+  parameter and the variables it was for, never a value.
+
+### Changed
+
+- A `HYPERSCALE_SECRETS_MAP` key that is not a Secrets Manager secret ARN or an
+  SSM parameter ARN is now an error. Secret names were never documented, and
+  every known map uses ARNs.
+- `hyperscale.tasks.secrets.load_secrets` takes a client factory that is passed
+  the service name (`"secretsmanager"` or `"ssm"`), and makes a client only for
+  a service the map uses.
+
 ## [0.1.0] - 2026-11-15
 
 ### Added

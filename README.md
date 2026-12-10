@@ -182,8 +182,44 @@ it reached the DLQ.
 | `JOBS_QUEUE_URL` | web, migrations, schedules, Lambda | URL of the main queue |
 | `JOBS_DLQ_URL` | Lambda | URL of the DLQ |
 | `HYPERSCALE_RUNTIME` | web, migrations, schedules: `ecs`; Lambda: `lambda` | |
-| `HYPERSCALE_SECRETS_MAP` | Lambda | JSON grouped by secret, so each ARN appears once: `{"<secret arn>": {"<ENV NAME>": "<json key>" \| null}}`. A `null` field means the whole `SecretString`. A variable may appear under only one ARN. |
+| `HYPERSCALE_SECRETS_MAP` | Lambda | JSON grouped by ARN, so each ARN appears once: `{"<arn>": {"<ENV NAME>": "<json key>" \| null}}`. See [Secrets](#secrets). |
 | `DJANGO_SETTINGS_MODULE` | Lambda | the app's settings module |
+
+### Secrets
+
+On a cold start, before `django.setup()`, the Lambda handler reads
+`HYPERSCALE_SECRETS_MAP` and sets each variable it names in `os.environ`. Each
+key is the ARN of a Secrets Manager secret or of an SSM parameter:
+
+- **Secrets Manager** (`arn:aws:secretsmanager:...:secret:...`): a field names
+  a key in the secret's JSON `SecretString`; `null` means the whole
+  `SecretString`. Fetched with `GetSecretValue`, once per ARN.
+- **SSM Parameter Store** (`arn:aws:ssm:...:parameter/...`): the field must be
+  `null`, meaning the parameter's whole value. Parameters are fetched by ARN
+  with `GetParameters` and `WithDecryption`, up to 10 per call, so
+  `SecureString` parameters come back decrypted.
+
+```json
+{
+  "arn:aws:secretsmanager:eu-west-2:111111111111:secret:app-AbCdEf": {
+    "SECRET_KEY": "secret_key",
+    "DB_PASSWORD": "password"
+  },
+  "arn:aws:ssm:eu-west-2:111111111111:parameter/app/stripe-secret-key": {
+    "STRIPE_SECRET_KEY": null
+  }
+}
+```
+
+A variable may appear under only one ARN. Any other key, or a JSON field on an
+SSM parameter, is an error before anything is fetched. A parameter SSM does not
+return, or a missing JSON key, is an error naming the variable and ARN. Nothing
+is set unless every variable resolves, and errors never include secret values.
+A failure fails the invocation, and the next invoke tries again.
+
+The Lambda's role needs `secretsmanager:GetSecretValue` on each secret and
+`ssm:GetParameters` on each parameter, plus `kms:Decrypt` on any customer
+managed key that encrypts them (not needed for the AWS managed keys).
 
 ### Logging
 
